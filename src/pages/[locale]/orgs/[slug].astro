@@ -1,0 +1,136 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import MdiBadge from "../../../components/MdiBadge.astro";
+import MdiBreakdown from "../../../components/MdiBreakdown.astro";
+import VerificationPanel from "../../../components/VerificationPanel.astro";
+import DonateCta from "../../../components/DonateCta.astro";
+import OrgLogo from "../../../components/OrgLogo.astro";
+import ImpactCalculator from "../../../components/ImpactCalculator.tsx";
+import { isLocale, t } from "../../../i18n";
+import { localized } from "../../../lib/i18n-content";
+import { countryName } from "../../../data/countries";
+import { loadSiteData, type Org, type ImpactUnit, type Category } from "../../../lib/orgs";
+
+const raw = Astro.params.locale;
+if (!isLocale(raw)) return new Response("Not found", { status: 404 });
+const locale = raw;
+Astro.cookies.set("tmm_locale", locale, { path: "/", maxAge: 31536000, sameSite: "lax" });
+
+const slug = Astro.params.slug;
+
+let org: Org | undefined;
+let units: ImpactUnit[] = [];
+let categories: Category[] = [];
+try {
+  const data = await loadSiteData();
+  org = data.orgs.find((o) => o.slug === slug);
+  units = data.units.filter((u) => u.orgSlug === slug).sort((a, b) => a.order - b.order);
+  categories = data.categories;
+} catch (err) {
+  console.error("org detail: loadSiteData failed", err);
+}
+
+if (!org) return new Response("Not found", { status: 404 });
+
+const tagline = localized(org, "tagline", locale);
+const description = localized(org, "description", locale);
+const paragraphs = description.split(/\n\n+/).filter(Boolean);
+const catOf = (s: string) => categories.find((c) => c.slug === s);
+const money = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 });
+---
+
+<Layout locale={locale} title={org.name} description={tagline}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-8">
+    <a href={`/${locale}/orgs`} class="text-sm text-white/50 hover:text-ember-300">
+      ← {t(locale, "org.back")}
+    </a>
+
+    <!-- Header -->
+    <div class="mt-6 flex flex-col sm:flex-row sm:items-start gap-6">
+      <OrgLogo name={org.name} logoUrl={org.logoUrl} size={80} />
+      <div class="flex-1 min-w-0 space-y-3">
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">{org.name}</h1>
+        <p class="text-lg text-white/70">{tagline}</p>
+        <div class="flex flex-wrap items-center gap-2 text-sm">
+          <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-white/70">
+            📍 {countryName(org.country, locale)}
+          </span>
+          {org.categorySlugs.map((s) => {
+            const cat = catOf(s);
+            return (
+              <a
+                href={`/${locale}/orgs?cat=${s}`}
+                class="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-white/70 hover:border-ember-400/50"
+              >
+                {cat ? `${cat.icon} ${localized(cat, "label", locale)}` : s}
+              </a>
+            );
+          })}
+          {org.foundedYear && (
+            <span class="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-white/70">
+              {t(locale, "org.founded")}: {org.foundedYear}
+            </span>
+          )}
+          {org.taxDeductibility.length > 0 && (
+            <span class="rounded-full bg-mint-500/10 border border-mint-500/30 px-3 py-1 text-mint-300">
+              {t(locale, "org.tax")}: {org.taxDeductibility.join(", ")}
+            </span>
+          )}
+        </div>
+      </div>
+      <div class="shrink-0">
+        <MdiBadge score={org.mdiScore} locale={locale} size="lg" />
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="mt-10 grid lg:grid-cols-3 gap-6 items-start">
+      <div class="lg:col-span-2 space-y-6">
+        <section class="surface p-6 space-y-4">
+          {paragraphs.map((p) => <p class="text-white/80 leading-relaxed">{p}</p>)}
+          {org.fundsRaisedUsd && (
+            <p class="text-sm text-white/50">
+              {t(locale, "org.raised")}: <strong class="text-ember-300">{money.format(org.fundsRaisedUsd)}</strong>
+            </p>
+          )}
+        </section>
+
+        <ImpactCalculator client:visible units={units} locale={locale} />
+
+        <MdiBreakdown org={org} locale={locale} />
+      </div>
+
+      <aside class="space-y-6 lg:sticky lg:top-24">
+        <DonateCta donateUrl={org.donateUrl} locale={locale} />
+        <VerificationPanel org={org} locale={locale} />
+
+        <section class="surface p-6 space-y-3 text-sm">
+          <h2 class="text-lg font-bold">🔗 {t(locale, "org.contact")}</h2>
+          <a
+            href={org.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block text-white/80 underline hover:text-ember-300 truncate"
+          >
+            {t(locale, "org.website")} ↗
+          </a>
+          {org.contactEmail && (
+            <a href={`mailto:${org.contactEmail}`} class="block text-white/80 underline hover:text-ember-300 truncate">
+              {org.contactEmail}
+            </a>
+          )}
+          {Object.entries(org.socialLinks).map(([network, url]) => (
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block text-white/60 underline hover:text-ember-300 capitalize truncate"
+            >
+              {network} ↗
+            </a>
+          ))}
+        </section>
+      </aside>
+    </div>
+  </div>
+</Layout>

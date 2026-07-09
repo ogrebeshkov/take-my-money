@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { DEFAULT_LOCALE, isLocale, t } from "../i18n";
+
+const cookieLocale = Astro.cookies.get("tmm_locale")?.value;
+const locale = isLocale(cookieLocale) ? cookieLocale : DEFAULT_LOCALE;
+Astro.response.status = 404;
+---
+
+<Layout locale={locale} title={t(locale, "notfound.title")}>
+  <div class="mx-auto max-w-2xl px-4 pt-24 text-center space-y-6">
+    <p class="text-7xl" aria-hidden="true">🫙</p>
+    <h1 class="text-4xl font-extrabold">{t(locale, "notfound.title")}</h1>
+    <p class="text-white/60">{t(locale, "notfound.text")}</p>
+    <a
+      href={`/${locale}/`}
+      class="inline-block rounded-2xl px-6 py-3 font-bold text-night-950 bg-gradient-to-r from-ember-400 to-coral-400"
+    >
+      {t(locale, "notfound.home")}
+    </a>
+  </div>
+</Layout>

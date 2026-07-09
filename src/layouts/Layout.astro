@@ -1,22 +1,111 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Wix Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import "../styles/global.css";
+import { t, dirFor, LOCALES, LOCALE_LABELS, type Locale } from "../i18n";
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+}
+
+const { locale, title, description } = Astro.props;
+const dir = dirFor(locale);
+const pageTitle = title ? `${title} — ${t(locale, "site.name")}` : `${t(locale, "site.name")} · ${t(locale, "site.tagline")}`;
+const pageDescription = description ?? t(locale, "home.hero.subtitle");
+
+// Language switcher: swap the locale segment, keep the rest of the path + query.
+const restPath = Astro.url.pathname.replace(/^\/(en|uk|he)(?=\/|$)/, "") || "/";
+const search = Astro.url.search;
+
+const nav = [
+  { href: `/${locale}/orgs`, label: t(locale, "nav.browse") },
+  { href: `/${locale}/methodology`, label: t(locale, "nav.methodology") },
+];
+---
+
+<!doctype html>
+<html lang={locale} dir={dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    {LOCALES.map((l) => (
+      <link rel="alternate" hreflang={l} href={`${Astro.url.origin}/${l}${restPath === "/" ? "/" : restPath}`} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${Astro.url.origin}/en${restPath === "/" ? "/" : restPath}`} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:start-2 focus:bg-ember-500 focus:text-night-950 focus:px-4 focus:py-2 focus:rounded-lg"
+    >
+      {t(locale, "a11y.skipToContent")}
+    </a>
+
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-night-950/70 border-b border-white/10">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href={`/${locale}/`} class="flex items-center gap-2 font-bold text-lg tracking-tight shrink-0">
+          <span aria-hidden="true" class="text-2xl">💸</span>
+          <span>
+            Take my <span class="text-ember-400">money!</span>
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm text-white/80">
+          {nav.map((item) => (
+            <a href={item.href} class="hover:text-ember-300 transition-colors">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="flex items-center gap-1 text-xs" role="group" aria-label={t(locale, "lang.switch")}>
+          {LOCALES.map((l) => (
+            <a
+              href={`/${l}${restPath}${search}`}
+              aria-current={l === locale ? "true" : undefined}
+              class:list={[
+                "px-2.5 py-1.5 rounded-full transition-colors",
+                l === locale ? "bg-ember-500/20 text-ember-300 font-semibold" : "text-white/60 hover:text-white",
+              ]}
+            >
+              {LOCALE_LABELS[l]}
+            </a>
+          ))}
+        </div>
+      </div>
+      <nav class="md:hidden flex items-center gap-5 px-4 pb-3 text-sm text-white/80 overflow-x-auto">
+        {nav.map((item) => (
+          <a href={item.href} class="whitespace-nowrap hover:text-ember-300">
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="mt-24 border-t border-white/10">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10 flex flex-col sm:flex-row gap-6 items-start justify-between text-sm text-white/50">
+        <div class="max-w-md space-y-2">
+          <p class="font-semibold text-white/80">💸 Take my money!</p>
+          <p>{t(locale, "footer.disclaimer")}</p>
+        </div>
+        <div class="space-y-2 sm:text-end">
+          <p class="text-ember-300/80 font-medium">{t(locale, "footer.tagline")}</p>
+          <a href={`/${locale}/methodology`} class="underline hover:text-white">
+            {t(locale, "nav.methodology")}
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

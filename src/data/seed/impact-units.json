@@ -1,0 +1,45 @@
+[
+  { "orgSlug": "come-back-alive", "amountUsd": 30, "label_en": "combat tourniquet", "label_uk": "турнікет", "label_he": "חוסם עורקים", "order": 1 },
+  { "orgSlug": "come-back-alive", "amountUsd": 500, "label_en": "FPV drone", "label_uk": "FPV-дрон", "label_he": "רחפן FPV", "order": 2 },
+  { "orgSlug": "come-back-alive", "amountUsd": 3000, "label_en": "thermal imager", "label_uk": "тепловізор", "label_he": "מצלמה תרמית", "order": 3 },
+
+  { "orgSlug": "united24", "amountUsd": 5, "label_en": "m² of demined land", "label_uk": "м² розмінованої землі", "label_he": "מ״ר אדמה מפונת מוקשים", "order": 1 },
+  { "orgSlug": "united24", "amountUsd": 24, "label_en": "first-aid kit", "label_uk": "аптечка", "label_he": "ערכת עזרה ראשונה", "order": 2 },
+  { "orgSlug": "united24", "amountUsd": 250, "label_en": "tactical medicine backpack", "label_uk": "рюкзак тактичної медицини", "label_he": "תיק רפואה טקטית", "order": 3 },
+
+  { "orgSlug": "nova-ukraine", "amountUsd": 2, "label_en": "hot meal", "label_uk": "гарячий обід", "label_he": "ארוחה חמה", "order": 1 },
+  { "orgSlug": "nova-ukraine", "amountUsd": 50, "label_en": "family hygiene kit", "label_uk": "гігієнічний набір для родини", "label_he": "ערכת היגיינה למשפחה", "order": 2 },
+  { "orgSlug": "nova-ukraine", "amountUsd": 300, "label_en": "person evacuated from frontline area", "label_uk": "евакуація людини з прифронтової зони", "label_he": "פינוי אדם מאזור החזית", "order": 3 },
+
+  { "orgSlug": "razom", "amountUsd": 50, "label_en": "individual first-aid kit (IFAK)", "label_uk": "індивідуальна аптечка (IFAK)", "label_he": "ערכת עזרה ראשונה אישית (IFAK)", "order": 1 },
+  { "orgSlug": "razom", "amountUsd": 150, "label_en": "emergency medical backpack", "label_uk": "медичний рюкзак", "label_he": "תיק חירום רפואי", "order": 2 },
+  { "orgSlug": "razom", "amountUsd": 1000, "label_en": "portable power station", "label_uk": "портативна зарядна станція", "label_he": "תחנת כוח ניידת", "order": 3 },
+
+  { "orgSlug": "hospitallers", "amountUsd": 20, "label_en": "medical supplies for one mission", "label_uk": "медикаменти на один виїзд", "label_he": "ציוד רפואי למשימה אחת", "order": 1 },
+  { "orgSlug": "hospitallers", "amountUsd": 150, "label_en": "paramedic backpack restock", "label_uk": "поповнення рюкзака парамедика", "label_he": "חידוש תיק פרמדיק", "order": 2 },
+  { "orgSlug": "hospitallers", "amountUsd": 2500, "label_en": "evacuation vehicle repair", "label_uk": "ремонт евакуаційного авто", "label_he": "תיקון רכב פינוי", "order": 3 },
+
+  { "orgSlug": "magen-david-adom", "amountUsd": 25, "label_en": "first-aid supplies restock", "label_uk": "поповнення засобів першої допомоги", "label_he": "חידוש ציוד עזרה ראשונה", "order": 1 },
+  { "orgSlug": "magen-david-adom", "amountUsd": 100, "label_en": "blood unit processed", "label_uk": "оброблена доза донорської крові", "label_he": "מנת דם מעובדת", "order": 2 },
+  { "orgSlug": "magen-david-adom", "amountUsd": 500, "label_en": "EMT training share", "label_uk": "частина курсу підготовки парамедика", "label_he": "חלק מהכשרת חובש", "order": 3 },
+
+  { "orgSlug": "israaid", "amountUsd": 30, "label_en": "emergency relief kit", "label_uk": "набір екстреної допомоги", "label_he": "ערכת סיוע חירום", "order": 1 },
+  { "orgSlug": "israaid", "amountUsd": 75, "label_en": "psychosocial support session", "label_uk": "сеанс психологічної підтримки", "label_he": "מפגש תמיכה פסיכו-סוציאלית", "order": 2 },
+  { "orgSlug": "israaid", "amountUsd": 250, "label_en": "day of clean water for 50 people", "label_uk": "день чистої води для 50 людей", "label_he": "יום מים נקיים ל-50 איש", "order": 3 },
+
+  { "orgSlug": "leket-israel", "amountUsd": 0.5, "label_en": "rescued meal", "label_uk": "врятована порція їжі", "label_he": "ארוחה מוצלת", "order": 1 },
+  { "orgSlug": "leket-israel", "amountUsd": 1.8, "label_en": "sandwich for a child in need", "label_uk": "бутерброд для дитини в потребі", "label_he": "כריך לילד נזקק", "order": 2 },
+  { "orgSlug": "leket-israel", "amountUsd": 36, "label_en": "week of fresh produce for a family", "label_uk": "тиждень свіжих овочів і фруктів для родини", "label_he": "שבוע של תוצרת טרייה למשפחה", "order": 3 },
+
+  { "orgSlug": "united-hatzalah", "amountUsd": 25, "label_en": "medical supplies restock", "label_uk": "поповнення медичних запасів", "label_he": "חידוש ציוד רפואי", "order": 1 },
+  { "orgSlug": "united-hatzalah", "amountUsd": 180, "label_en": "trauma kit", "label_uk": "набір для допомоги при травмах", "label_he": "ערכת טראומה", "order": 2 },
+  { "orgSlug": "united-hatzalah", "amountUsd": 360, "label_en": "month of ambucycle maintenance", "label_uk": "місяць обслуговування амбуцикла", "label_he": "חודש תחזוקת אמבוסייקל", "order": 3 },
+
+  { "orgSlug": "uanimals", "amountUsd": 0.5, "label_en": "meal for a shelter animal", "label_uk": "порція корму для тварини", "label_he": "מנת מזון לחיית מקלט", "order": 1 },
+  { "orgSlug": "uanimals", "amountUsd": 50, "label_en": "animal rescued from a war zone", "label_uk": "тварина, врятована із зони бойових дій", "label_he": "חיה שחולצה מאזור לחימה", "order": 2 },
+  { "orgSlug": "uanimals", "amountUsd": 100, "label_en": "veterinary treatment for a rescued animal", "label_uk": "ветеринарне лікування врятованої тварини", "label_he": "טיפול וטרינרי לחיה שחולצה", "order": 3 },
+
+  { "orgSlug": "happy-paw", "amountUsd": 12, "label_en": "month of food for a shelter dog", "label_uk": "місяць корму для собаки з притулку", "label_he": "חודש מזון לכלב מקלט", "order": 1 },
+  { "orgSlug": "happy-paw", "amountUsd": 30, "label_en": "animal vaccination", "label_uk": "вакцинація тварини", "label_he": "חיסון לחיה", "order": 2 },
+  { "orgSlug": "happy-paw", "amountUsd": 80, "label_en": "sterilization surgery", "label_uk": "операція зі стерилізації", "label_he": "ניתוח עיקור", "order": 3 }
+]

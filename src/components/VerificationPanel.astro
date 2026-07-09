@@ -1,0 +1,64 @@
+---
+import { t, type Locale } from "../i18n";
+import type { Org } from "../lib/orgs";
+
+interface Props {
+  org: Org;
+  locale: Locale;
+}
+
+const { org, locale } = Astro.props;
+const pct = org.programExpenseRatio ? Math.round(org.programExpenseRatio * 100) : null;
+const dateFmt = org.lastVerifiedDate
+  ? new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(org.lastVerifiedDate))
+  : null;
+
+const ratingBits: string[] = [];
+if (org.ratings.charityNavigator) ratingBits.push(`Charity Navigator ${"★".repeat(org.ratings.charityNavigator)}`);
+if (org.ratings.guideStar) ratingBits.push(`GuideStar ${org.ratings.guideStar}`);
+if (org.ratings.charityWatch) ratingBits.push(`CharityWatch ${org.ratings.charityWatch}`);
+---
+
+<section class="surface p-6 space-y-4" aria-labelledby="verification-heading">
+  <h2 id="verification-heading" class="text-lg font-bold">🛡️ {t(locale, "org.audits")}</h2>
+
+  {
+    pct !== null && (
+      <div class="flex items-center gap-3">
+        <span class="text-3xl font-extrabold text-mint-400">{pct}%</span>
+        <span class="text-sm text-white/60">{t(locale, "org.programExpense")}</span>
+      </div>
+    )
+  }
+
+  {
+    org.audits.length > 0 && (
+      <ul class="space-y-1.5 text-sm">
+        {org.audits.map((a) => (
+          <li>
+            <a href={a.url} target="_blank" rel="noopener noreferrer" class="text-white/80 underline hover:text-ember-300">
+              {a.auditor} ({a.year}) ↗
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    ratingBits.length > 0 && (
+      <div>
+        <h3 class="text-xs uppercase tracking-wider text-white/40 mb-1.5">{t(locale, "org.ratings")}</h3>
+        <div class="flex flex-wrap gap-2">
+          {ratingBits.map((r) => (
+            <span class="rounded-full bg-mint-500/10 border border-mint-500/30 text-mint-300 px-3 py-1 text-xs font-medium">
+              {r}
+            </span>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  {dateFmt && <p class="text-xs text-white/40">✓ {t(locale, "org.verified", { date: dateFmt })}</p>}
+</section>

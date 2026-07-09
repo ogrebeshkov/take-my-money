@@ -1,0 +1,55 @@
+---
+import { mdiTier } from "../lib/mdi";
+import { t, type Locale } from "../i18n";
+
+interface Props {
+  score: number;
+  locale: Locale;
+  size?: "sm" | "lg";
+}
+
+const { score, locale, size = "sm" } = Astro.props;
+const tier = mdiTier(score);
+const color = `var(--color-mdi-${tier})`;
+
+// Ring geometry for the large badge
+const r = 34;
+const c = 2 * Math.PI * r;
+const filled = (score / 100) * c;
+---
+
+{
+  size === "sm" ? (
+    <span
+      class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold bg-white/5 border border-white/10"
+      style={`color:${color}`}
+      aria-label={t(locale, "a11y.mdiScore", { score })}
+      title={t(locale, "mdi.title")}
+    >
+      <span aria-hidden="true" class="size-2 rounded-full" style={`background:${color}`} />
+      {score}
+    </span>
+  ) : (
+    <div class="relative inline-grid place-items-center" aria-label={t(locale, "a11y.mdiScore", { score })}>
+      <svg width="88" height="88" viewBox="0 0 88 88" class="-rotate-90" aria-hidden="true">
+        <circle cx="44" cy="44" r={r} fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="7" />
+        <circle
+          cx="44"
+          cy="44"
+          r={r}
+          fill="none"
+          stroke={color}
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-dasharray={`${filled} ${c - filled}`}
+        />
+      </svg>
+      <div class="absolute text-center">
+        <div class="text-2xl font-extrabold leading-none" style={`color:${color}`}>
+          {score}
+        </div>
+        <div class="text-[10px] uppercase tracking-wider text-white/50">{t(locale, "mdi.short")}</div>
+      </div>
+    </div>
+  )
+}

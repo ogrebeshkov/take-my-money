@@ -1,0 +1,61 @@
+---
+import { computeMdi, MDI_WEIGHTS, type MdiCriterion } from "../lib/mdi";
+import { localized } from "../lib/i18n-content";
+import { t, type Locale } from "../i18n";
+import type { Org } from "../lib/orgs";
+
+interface Props {
+  org: Org;
+  locale: Locale;
+}
+
+const { org, locale } = Astro.props;
+
+const { total, breakdown } = computeMdi({
+  transparency: org.mdiTransparency,
+  efficiency: org.mdiEfficiency,
+  costPerOutcome: org.mdiCostPerOutcome,
+  urgency: org.mdiUrgency,
+  directness: org.mdiDirectness,
+});
+
+const notes = localized(org, "mdiNotes", locale);
+const pct = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+const labelFor = (c: MdiCriterion) => t(locale, `mdi.${c}`);
+---
+
+<section class="surface p-6 space-y-5" aria-labelledby="mdi-heading">
+  <div class="flex items-center justify-between gap-4">
+    <h2 id="mdi-heading" class="text-lg font-bold">
+      {t(locale, "mdi.title")}
+    </h2>
+    <a href={`/${locale}/methodology`} class="text-xs text-ember-300 underline hover:text-ember-200 shrink-0">
+      {t(locale, "nav.methodology")}
+    </a>
+  </div>
+
+  <div class="space-y-3.5">
+    {breakdown.map((b) => (
+      <div>
+        <div class="flex items-baseline justify-between text-sm mb-1">
+          <span class="text-white/85">{labelFor(b.criterion)}</span>
+          <span class="text-white/50 text-xs">
+            {b.score}/100 · {t(locale, "mdi.weight", { pct: pct.format(MDI_WEIGHTS[b.criterion] * 100) })}
+          </span>
+        </div>
+        <div class="h-2 rounded-full bg-white/8 overflow-hidden" role="presentation">
+          <div
+            class="h-full rounded-full bg-gradient-to-r from-ember-500 to-ember-300"
+            style={`width:${b.score}%`}
+          />
+        </div>
+      </div>
+    ))}
+  </div>
+
+  {notes && <p class="text-sm text-white/60 border-s-2 border-ember-500/50 ps-3">{notes}</p>}
+
+  <p class="text-xs text-white/40">
+    Σ = {total}/100
+  </p>
+</section>

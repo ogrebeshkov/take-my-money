@@ -1,0 +1,53 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { isLocale, t } from "../../i18n";
+import { MDI_WEIGHTS, type MdiCriterion } from "../../lib/mdi";
+
+const raw = Astro.params.locale;
+if (!isLocale(raw)) return new Response("Not found", { status: 404 });
+const locale = raw;
+Astro.cookies.set("tmm_locale", locale, { path: "/", maxAge: 31536000, sameSite: "lax" });
+
+const criteria = Object.keys(MDI_WEIGHTS) as MdiCriterion[];
+const pct = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+---
+
+<Layout locale={locale} title={t(locale, "method.title")} description={t(locale, "method.intro")}>
+  <article class="mx-auto max-w-3xl px-4 sm:px-6 pt-12 space-y-10">
+    <header class="space-y-4">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">📐 {t(locale, "method.title")}</h1>
+      <p class="text-lg text-white/70 leading-relaxed">{t(locale, "method.intro")}</p>
+    </header>
+
+    <section class="surface p-6 space-y-4">
+      <h2 class="text-xl font-bold">{t(locale, "method.formula.title")}</h2>
+      <p dir="ltr" class="font-mono text-sm sm:text-base text-ember-300 bg-night-900 rounded-xl p-4 overflow-x-auto">
+        MDI = 0.25·T + 0.25·E + 0.20·C + 0.15·U + 0.15·D
+      </p>
+    </section>
+
+    <section class="space-y-4">
+      {criteria.map((c) => (
+        <div class="surface p-6 flex flex-col sm:flex-row gap-4 sm:items-start">
+          <div class="shrink-0 sm:w-48">
+            <h3 class="font-bold text-lg">{t(locale, `mdi.${c}`)}</h3>
+            <p class="text-ember-300 text-sm font-semibold">
+              {t(locale, "mdi.weight", { pct: pct.format(MDI_WEIGHTS[c] * 100) })}
+            </p>
+          </div>
+          <p class="text-white/70 leading-relaxed">{t(locale, `method.criterion.${c}.desc`)}</p>
+        </div>
+      ))}
+    </section>
+
+    <section class="surface p-6 space-y-3">
+      <h2 class="text-xl font-bold">🕐 {t(locale, "method.freshness.title")}</h2>
+      <p class="text-white/70 leading-relaxed">{t(locale, "method.freshness.text")}</p>
+    </section>
+
+    <section class="surface p-6 space-y-3 border-ember-500/30" style="border-color:rgba(255,148,22,0.3)">
+      <h2 class="text-xl font-bold">🤝 {t(locale, "method.disclaimer.title")}</h2>
+      <p class="text-white/70 leading-relaxed">{t(locale, "method.disclaimer.text")}</p>
+    </section>
+  </article>
+</Layout>

@@ -1,0 +1,18 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CompareView from "../../components/CompareView.tsx";
+import { isLocale, t } from "../../i18n";
+
+const raw = Astro.params.locale;
+if (!isLocale(raw)) return new Response("Not found", { status: 404 });
+const locale = raw;
+Astro.cookies.set("tmm_locale", locale, { path: "/", maxAge: 31536000, sameSite: "lax" });
+---
+
+<Layout locale={locale} title={t(locale, "compare.title")} description={t(locale, "compare.subtitle")}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-10">
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">⚖️ {t(locale, "compare.title")}</h1>
+    <p class="text-white/60 mt-2 mb-8">{t(locale, "compare.subtitle")}</p>
+    <CompareView client:only="react" locale={locale} />
+  </div>
+</Layout>

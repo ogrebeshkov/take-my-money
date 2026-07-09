@@ -1,8 +1,20 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
----
+import { DEFAULT_LOCALE, isLocale } from "../i18n";
 
-<Layout>
-	<Welcome />
-</Layout>
+// Locale detection: cookie → Accept-Language → en
+const cookieLocale = Astro.cookies.get("tmm_locale")?.value;
+let target = isLocale(cookieLocale) ? cookieLocale : undefined;
+
+if (!target) {
+  const accept = Astro.request.headers.get("accept-language") ?? "";
+  for (const part of accept.split(",")) {
+    const code = part.trim().slice(0, 2).toLowerCase();
+    if (isLocale(code)) {
+      target = code;
+      break;
+    }
+  }
+}
+
+return Astro.redirect(`/${target ?? DEFAULT_LOCALE}/`, 302);
+---

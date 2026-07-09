@@ -1,0 +1,115 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import FeaturedOrgs from "../../components/FeaturedOrgs.astro";
+import GlobeOrFallback from "../../components/globe/GlobeOrFallback.tsx";
+import { isLocale, t } from "../../i18n";
+import { countryName } from "../../data/countries";
+import { loadSiteData, type SiteData } from "../../lib/orgs";
+
+const raw = Astro.params.locale;
+if (!isLocale(raw)) return new Response("Not found", { status: 404 });
+const locale = raw;
+Astro.cookies.set("tmm_locale", locale, { path: "/", maxAge: 31536000, sameSite: "lax" });
+
+// Guarded SSR read (astro.md A3) — the page must render even if the backend hiccups.
+let data: SiteData = { orgs: [], categories: [], units: [] };
+try {
+  data = await loadSiteData();
+} catch (err) {
+  console.error("home: loadSiteData failed", err);
+}
+
+const markers = data.orgs.map((o) => ({
+  slug: o.slug,
+  name: o.name,
+  lat: o.lat,
+  lng: o.lng,
+  mdiScore: o.mdiScore,
+  country: o.country,
+}));
+
+const byCountry = new Map<string, number>();
+for (const o of data.orgs) byCountry.set(o.country, (byCountry.get(o.country) ?? 0) + 1);
+const countryList = [...byCountry.entries()].sort((a, b) => b[1] - a[1]);
+---
+
+<Layout locale={locale}>
+  <!-- Hero + globe -->
+  <section class="relative overflow-hidden">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-14 pb-8 grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-6">
+        <p class="text-ember-300 text-sm font-semibold tracking-wide uppercase">
+          {t(locale, "home.hero.kicker")}
+        </p>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.05]">
+          {t(locale, "home.hero.title")}
+        </h1>
+        <p class="text-lg text-white/70 max-w-xl">{t(locale, "home.hero.subtitle")}</p>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={`/${locale}/orgs`}
+            class="rounded-2xl px-6 py-3.5 font-bold text-night-950 bg-gradient-to-r from-ember-400 to-coral-400 hover:scale-[1.03] transition-transform shadow-lg shadow-ember-500/25"
+          >
+            {t(locale, "home.hero.cta")} →
+          </a>
+          <a
+            href={`/${locale}/methodology`}
+            class="rounded-2xl px-6 py-3.5 font-semibold border border-white/15 text-white/80 hover:border-ember-400/50 hover:text-white transition-colors"
+          >
+            {t(locale, "home.hero.secondary")}
+          </a>
+        </div>
+
+        <dl class="flex flex-wrap gap-x-8 gap-y-3 pt-4 text-sm">
+          <div>
+            <dt class="sr-only">{t(locale, "home.stats.orgs")}</dt>
+            <dd>
+              <span class="text-2xl font-extrabold text-ember-300">{data.orgs.length}</span>
+              <span class="text-white/50 ms-1.5">{t(locale, "home.stats.orgs")}</span>
+            </dd>
+          </div>
+          <div>
+            <dt class="sr-only">{t(locale, "home.stats.countries")}</dt>
+            <dd>
+              <span class="text-2xl font-extrabold text-ember-300">{byCountry.size}</span>
+              <span class="text-white/50 ms-1.5">{t(locale, "home.stats.countries")}</span>
+            </dd>
+          </div>
+          <div>
+            <dt class="sr-only">100%</dt>
+            <dd>
+              <span class="text-2xl font-extrabold text-mint-400">100%</span>
+              <span class="text-white/50 ms-1.5">{t(locale, "home.stats.donated")}</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="space-y-3">
+        <GlobeOrFallback
+          client:only="react"
+          markers={markers}
+          browseBase={`/${locale}/orgs`}
+          ariaLabel={t(locale, "a11y.globeAlt")}
+        />
+        <p class="text-center text-xs text-white/40">{t(locale, "home.globe.hint")}</p>
+
+        <!-- Keyboard/AT path — the globe is enhancement, never the only door -->
+        <nav aria-label={t(locale, "globe.countryNav")} class="flex flex-wrap justify-center gap-2">
+          {countryList.map(([code, count]) => (
+            <a
+              href={`/${locale}/orgs?country=${code}`}
+              class="rounded-full border border-white/15 px-4 py-1.5 text-sm text-white/70 hover:border-ember-400/60 hover:text-white transition-colors"
+            >
+              {countryName(code, locale)} · {count}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <div class="mt-16">
+    <FeaturedOrgs orgs={data.orgs} locale={locale} />
+  </div>
+</Layout>

@@ -1,0 +1,8 @@
+[
+  { "slug": "civilians", "label_en": "Civilians", "label_uk": "Цивільні", "label_he": "אזרחים", "icon": "🏠", "order": 1 },
+  { "slug": "refugees", "label_en": "Refugees", "label_uk": "Біженці", "label_he": "פליטים", "icon": "🧳", "order": 2 },
+  { "slug": "military", "label_en": "Military support", "label_uk": "Підтримка військових", "label_he": "תמיכה בצבא", "icon": "🛡️", "order": 3 },
+  { "slug": "medical", "label_en": "Medical & emergency", "label_uk": "Медицина та порятунок", "label_he": "רפואה וחירום", "icon": "🚑", "order": 4 },
+  { "slug": "animals", "label_en": "Animal welfare", "label_uk": "Захист тварин", "label_he": "רווחת בעלי חיים", "icon": "🐾", "order": 5 },
+  { "slug": "food-security", "label_en": "Food security", "label_uk": "Продовольча допомога", "label_he": "ביטחון תזונתי", "icon": "🍞", "order": 6 }
+]

@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "@fontsource-variable/rubik";
+
+@theme {
+  --font-sans: "Rubik Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Brand palette — warm generosity on deep night sky */
+  --color-night-950: #070b14;
+  --color-night-900: #0b1220;
+  --color-night-800: #131c30;
+  --color-night-700: #1e2a44;
+  --color-night-600: #2c3b5e;
+
+  --color-ember-300: #ffc46b;
+  --color-ember-400: #ffab3d;
+  --color-ember-500: #ff9416;
+  --color-ember-600: #e97c00;
+
+  --color-coral-400: #ff7d6b;
+  --color-coral-500: #ff5c47;
+
+  --color-mint-300: #6ee7b7;
+  --color-mint-400: #34d399;
+  --color-mint-500: #10b981;
+
+  --color-sky-350: #6bb6ff;
+
+  /* MDI tier colors */
+  --color-mdi-exceptional: #34d399;
+  --color-mdi-strong: #a3e635;
+  --color-mdi-good: #facc15;
+  --color-mdi-fair: #fb923c;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-night-950);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #e7ecf5;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(255, 148, 22, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(107, 182, 255, 0.07), transparent 60%),
+    var(--color-night-950);
+}
+
+/* Card surface used across the site */
+.surface {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(10px);
+}
+
+.surface-hover {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.surface-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 171, 61, 0.45);
+  box-shadow: 0 12px 40px -12px rgba(255, 148, 22, 0.25);
+}
+
+/* Range inputs (MDI filter + impact calculator) — styled both LTR and RTL-safe */
+input[type="range"] {
+  accent-color: var(--color-ember-500);
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--color-ember-400);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(255, 148, 22, 0.35);
+}

@@ -1,0 +1,22 @@
+---
+import { t, type Locale } from "../i18n";
+
+interface Props {
+  donateUrl: string;
+  locale: Locale;
+}
+
+const { donateUrl, locale } = Astro.props;
+---
+
+<div class="space-y-2">
+  <a
+    href={donateUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="block text-center rounded-2xl px-6 py-4 font-extrabold text-lg text-night-950 bg-gradient-to-r from-ember-400 to-coral-400 hover:from-ember-300 hover:to-coral-400 shadow-lg shadow-ember-500/25 transition-all hover:scale-[1.02]"
+  >
+    💛 {t(locale, "org.donate")} ↗
+  </a>
+  <p class="text-xs text-white/40 text-center">{t(locale, "method.disclaimer.text")}</p>
+</div>
