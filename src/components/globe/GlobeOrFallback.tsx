@@ -126,9 +126,8 @@ function Globe3D({
         height={size}
         onGlobeReady={onReady}
         backgroundColor="rgba(0,0,0,0)"
-        globeImageUrl={null}
-        showGlobe={true}
-        globeMaterial={undefined}
+        globeImageUrl="/globe/earth-blue-marble.jpg"
+        bumpImageUrl="/globe/earth-topology.png"
         atmosphereColor="#6bb6ff"
         atmosphereAltitude={0.18}
         pointsData={markers}

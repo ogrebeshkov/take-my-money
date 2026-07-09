@@ -5,7 +5,6 @@
   "nav.methodology": "How we score",
   "nav.compare": "Compare",
   "lang.switch": "Language",
-
   "home.hero.kicker": "A curated directory of high-impact giving",
   "home.hero.title": "Small money. Big difference.",
   "home.hero.subtitle": "We rank verified charities and projects by how much good every single dollar does — so you can give $10 and know it counts.",
@@ -17,11 +16,9 @@
   "home.globe.hint": "Spin the globe — tap a marker to explore causes there",
   "home.featured": "Highest impact right now",
   "home.viewAll": "View all organizations",
-
   "globe.countryNav": "Browse by country",
   "globe.orgsIn.one": "{count} organization",
   "globe.orgsIn.other": "{count} organizations",
-
   "browse.title": "Browse causes",
   "browse.subtitle": "Every organization is admin-verified. Ranked by the Make a Difference Index.",
   "browse.search": "Search organizations…",
@@ -39,7 +36,6 @@
   "browse.empty": "No organizations match these filters. Try widening your search.",
   "browse.sort.mdi": "Highest impact first",
   "browse.sort.name": "Name A–Z",
-
   "compare.add": "Compare",
   "compare.added": "Added ✓",
   "compare.cta": "Compare selected ({count})",
@@ -48,7 +44,6 @@
   "compare.subtitle": "Same dollar, different impact — see where it goes furthest.",
   "compare.empty": "Pick 2–3 organizations on the browse page to compare them.",
   "compare.remove": "Remove",
-
   "org.donate": "Donate on their site",
   "org.website": "Official website",
   "org.contact": "Contact",
@@ -65,7 +60,6 @@
   "org.audits": "Audits & reports",
   "org.ratings": "Independent ratings",
   "org.programExpense": "of spending goes to programs",
-
   "mdi.title": "Make a Difference Index",
   "mdi.short": "MDI",
   "mdi.explain": "How much good one dollar does here, 0–100. Tap to see how it's scored.",
@@ -79,13 +73,11 @@
   "mdi.tier.strong": "Strong",
   "mdi.tier.good": "Good",
   "mdi.tier.fair": "Fair",
-
   "calc.title": "What your money buys",
   "calc.subtitle": "Drag to see real impact. Estimates based on published program costs.",
   "calc.amount": "Donation amount",
   "calc.buys": "≈ what {amount} can provide",
   "calc.disclaimer": "Estimates for illustration — actual allocation is decided by the organization.",
-
   "method.title": "How we score: the Make a Difference Index",
   "method.intro": "Every organization gets a 0–100 score built from five weighted criteria. Sub-scores are set editorially from public evidence — audits, watchdog ratings, financial reports and published program costs — and reviewed on every verification pass.",
   "method.formula.title": "The formula",
@@ -98,16 +90,20 @@
   "method.freshness.text": "Ratings and expense figures go stale. Every listing shows its last verification date, and scores are re-checked on each pass.",
   "method.disclaimer.title": "We are a directory, not a payment processor",
   "method.disclaimer.text": "Donations always happen on the organization's own official website. We never collect, hold or forward money — 100% of what you give goes through the charity's own channel.",
-
   "footer.disclaimer": "Take my money! is an independent directory. Donations are made directly on each organization's official site.",
   "footer.tagline": "Give small. Change much.",
-
   "notfound.title": "Page not found",
   "notfound.text": "This page doesn't exist — but your impact still can.",
   "notfound.home": "Back home",
-
   "a11y.skipToContent": "Skip to content",
   "a11y.globeAlt": "Interactive globe showing organization locations",
   "a11y.openMenu": "Open menu",
-  "a11y.mdiScore": "Make a Difference Index score: {score} out of 100"
+  "a11y.mdiScore": "Make a Difference Index score: {score} out of 100",
+  "nav.blog": "Blog",
+  "blog.title": "Blog",
+  "blog.subtitle": "Why this project exists, and what's new.",
+  "blog.readingTime": "{min} min read",
+  "blog.empty": "No posts yet — check back soon.",
+  "blog.back": "All posts",
+  "blog.enOnly": "Posts are currently published in English."
 }

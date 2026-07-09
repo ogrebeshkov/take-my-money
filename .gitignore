@@ -26,3 +26,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# lockfile kept local-only: resolved URLs point at internal Wix registry
+package-lock.json

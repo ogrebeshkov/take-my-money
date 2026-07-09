@@ -1,0 +1,93 @@
+---
+import { WIX_APPS } from "@wix/essentials";
+import Layout from "../../../layouts/Layout.astro";
+import RicosContent from "../../../components/RicosContent.tsx";
+import { isLocale, t } from "../../../i18n";
+import { posts } from "@wix/blog";
+
+// Registers this route as the Blog post item page (sitemap + dashboard SEO editor).
+export const wixMetadata = {
+  appDefId: WIX_APPS.blogs.id,
+  pageIdentifier: WIX_APPS.blogs.postPageMetadata.pageIdentifier,
+  identifiers: { slug: WIX_APPS.blogs.postPageMetadata.identifiers.slug },
+};
+
+const raw = Astro.params.locale;
+if (!isLocale(raw)) return new Response("Not found", { status: 404 });
+const locale = raw;
+Astro.cookies.set("tmm_locale", locale, { path: "/", maxAge: 31536000, sameSite: "lax" });
+
+const slug = Astro.params.slug;
+if (!slug) return new Response("Not found", { status: 404 });
+
+interface BlogPost {
+  _id: string;
+  slug: string;
+  title: string;
+  excerpt?: string;
+  firstPublishedDate?: Date | string;
+  minutesToRead?: number;
+  richContent?: unknown;
+}
+
+let post: BlogPost | undefined;
+try {
+  const res = await posts.queryPosts({ fieldsets: ["RICH_CONTENT", "URL"] }).eq("slug", slug).find();
+  post = res.items[0] as unknown as BlogPost | undefined;
+} catch (err) {
+  console.error("blog post: queryPosts failed", err);
+}
+
+if (!post) return new Response("Not found", { status: 404 });
+
+const fmt = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
+---
+
+<Layout locale={locale} title={post.title} description={post.excerpt}>
+  <article class="mx-auto max-w-3xl px-4 sm:px-6 pt-8">
+    <a href={`/${locale}/blog`} class="text-sm text-white/50 hover:text-ember-300">
+      ← {t(locale, "blog.back")}
+    </a>
+
+    <header class="mt-6 space-y-4">
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight" dir="auto">{post.title}</h1>
+      <p class="text-sm text-white/40" dir="auto">
+        {post.firstPublishedDate && fmt.format(new Date(post.firstPublishedDate))}
+        {post.minutesToRead ? ` · ${t(locale, "blog.readingTime", { min: String(post.minutesToRead) })}` : ""}
+      </p>
+      {locale !== "en" && <p class="text-sm text-white/40">{t(locale, "blog.enOnly")}</p>}
+    </header>
+
+    <!-- The post body is authored in English — pin LTR inside RTL layouts. -->
+    <div class="mt-10" dir="ltr">
+      <RicosContent client:only="react" content={post.richContent} />
+    </div>
+  </article>
+</Layout>
+
+<!-- Ricos CSS hardcodes near-black text; React islands don't inherit scoped Astro styles → is:global. -->
+<style is:global>
+  .ricos-content {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  .ricos-content p,
+  .ricos-content li,
+  .ricos-content blockquote,
+  .ricos-content span {
+    color: rgb(231 236 245 / 0.82) !important;
+  }
+  .ricos-content h1,
+  .ricos-content h2,
+  .ricos-content h3,
+  .ricos-content h4 {
+    color: #f4f7fc !important;
+    font-weight: 800;
+  }
+  .ricos-content blockquote {
+    border-inline-start-color: var(--color-ember-400, #ffab3d) !important;
+  }
+  .ricos-content a {
+    color: var(--color-ember-300, #ffc369) !important;
+  }
+</style>
