@@ -4,6 +4,7 @@ import Layout from "../../../layouts/Layout.astro";
 import RicosContent from "../../../components/RicosContent.tsx";
 import { isLocale, t } from "../../../i18n";
 import { posts } from "@wix/blog";
+import { canonicalOrigin, blogPostingJsonLd, breadcrumbJsonLd } from "../../../lib/seo";
 
 // Registers this route as the Blog post item page (sitemap + dashboard SEO editor).
 export const wixMetadata = {
@@ -26,6 +27,7 @@ interface BlogPost {
   title: string;
   excerpt?: string;
   firstPublishedDate?: Date | string;
+  lastPublishedDate?: Date | string;
   minutesToRead?: number;
   richContent?: unknown;
 }
@@ -41,9 +43,36 @@ try {
 if (!post) return new Response("Not found", { status: 404 });
 
 const fmt = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
+
+// Posts are English-only; uk/he renderings canonicalize to the en URL.
+const origin = canonicalOrigin(Astro.url);
+const canonicalUrl = `${origin}/en/blog/${post.slug}`;
+const iso = (d?: Date | string) => (d ? new Date(d).toISOString() : undefined);
+const jsonLd = [
+  blogPostingJsonLd({
+    headline: post.title,
+    description: post.excerpt,
+    url: canonicalUrl,
+    datePublished: iso(post.firstPublishedDate),
+    dateModified: iso(post.lastPublishedDate),
+    origin,
+  }),
+  breadcrumbJsonLd([
+    { name: t(locale, "site.name"), url: `${origin}/${locale}/` },
+    { name: t(locale, "blog.title"), url: `${origin}/${locale}/blog` },
+    { name: post.title, url: canonicalUrl },
+  ]),
+];
 ---
 
-<Layout locale={locale} title={post.title} description={post.excerpt}>
+<Layout
+  locale={locale}
+  title={post.title}
+  description={post.excerpt}
+  ogType="article"
+  canonicalPath={locale === "en" ? undefined : `/en/blog/${post.slug}`}
+  jsonLd={jsonLd}
+>
   <article class="mx-auto max-w-3xl px-4 sm:px-6 pt-8">
     <a href={`/${locale}/blog`} class="text-sm text-white/50 hover:text-ember-300">
       ← {t(locale, "blog.back")}

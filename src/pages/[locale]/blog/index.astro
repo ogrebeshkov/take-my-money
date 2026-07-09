@@ -2,6 +2,7 @@
 import Layout from "../../../layouts/Layout.astro";
 import { isLocale, t } from "../../../i18n";
 import { posts } from "@wix/blog";
+import { canonicalOrigin, collectionPageJsonLd } from "../../../lib/seo";
 
 const raw = Astro.params.locale;
 if (!isLocale(raw)) return new Response("Not found", { status: 404 });
@@ -30,9 +31,21 @@ try {
 }
 
 const fmt = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
+
+const origin = canonicalOrigin(Astro.url);
+const jsonLd = list.length
+  ? [
+      collectionPageJsonLd({
+        url: `${origin}/${locale}/blog`,
+        name: t(locale, "blog.title"),
+        description: t(locale, "blog.subtitle"),
+        items: list.map((p) => ({ name: p.title, url: `${origin}/en/blog/${p.slug}` })),
+      }),
+    ]
+  : undefined;
 ---
 
-<Layout locale={locale} title={t(locale, "blog.title")} description={t(locale, "blog.subtitle")}>
+<Layout locale={locale} title={t(locale, "blog.title")} description={t(locale, "blog.subtitle")} jsonLd={jsonLd}>
   <div class="mx-auto max-w-3xl px-4 sm:px-6 pt-12 space-y-8">
     <header class="space-y-3">
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">📝 {t(locale, "blog.title")}</h1>

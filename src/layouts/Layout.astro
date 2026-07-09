@@ -1,17 +1,29 @@
 ---
 import "../styles/global.css";
 import { t, dirFor, LOCALES, LOCALE_LABELS, type Locale } from "../i18n";
+import { canonicalOrigin, normalizePathname, OG_LOCALE, OG_IMAGE_PATH } from "../lib/seo";
 
 interface Props {
   locale: Locale;
   title?: string;
   description?: string;
+  ogType?: "website" | "article";
+  /** Canonical path override — e.g. uk/he blog posts canonicalize to /en/blog/<slug>. */
+  canonicalPath?: string;
+  jsonLd?: object[];
 }
 
-const { locale, title, description } = Astro.props;
+const { locale, title, description, ogType = "website", canonicalPath, jsonLd } = Astro.props;
 const dir = dirFor(locale);
 const pageTitle = title ? `${title} — ${t(locale, "site.name")}` : `${t(locale, "site.name")} · ${t(locale, "site.tagline")}`;
 const pageDescription = description ?? t(locale, "home.hero.subtitle");
+
+const origin = canonicalOrigin(Astro.url);
+const path = normalizePathname(Astro.url.pathname);
+const canonical = `${origin}${canonicalPath ?? path}`;
+// Pages canonicalized elsewhere must not declare themselves as alternates.
+const isSelfCanonical = (canonicalPath ?? path) === path;
+const ogImage = `${origin}${OG_IMAGE_PATH}`;
 
 // Language switcher: swap the locale segment, keep the rest of the path + query.
 const restPath = Astro.url.pathname.replace(/^\/(en|uk|he)(?=\/|$)/, "") || "/";
@@ -33,13 +45,33 @@ const nav = [
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
-    <meta property="og:type" content="website" />
-    {LOCALES.map((l) => (
-      <link rel="alternate" hreflang={l} href={`${Astro.url.origin}/${l}${restPath === "/" ? "/" : restPath}`} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={t(locale, "site.name")} />
+    <meta property="og:locale" content={OG_LOCALE[locale]} />
+    {isSelfCanonical &&
+      LOCALES.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t(locale, "site.tagline")} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    {isSelfCanonical &&
+      LOCALES.map((l) => (
+        <link rel="alternate" hreflang={l} href={`${origin}/${l}${restPath === "/" ? "/" : normalizePathname(restPath)}`} />
+      ))}
+    {isSelfCanonical && (
+      <link rel="alternate" hreflang="x-default" href={`${origin}/en${restPath === "/" ? "/" : normalizePathname(restPath)}`} />
+    )}
+    {jsonLd?.map((block) => (
+      <script type="application/ld+json" set:html={JSON.stringify(block).replace(/</g, "\\u003c")} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={`${Astro.url.origin}/en${restPath === "/" ? "/" : restPath}`} />
   </head>
   <body>
     <a

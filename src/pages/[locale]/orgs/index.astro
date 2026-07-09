@@ -2,17 +2,39 @@
 import Layout from "../../../layouts/Layout.astro";
 import BrowseApp from "../../../components/BrowseApp.tsx";
 import { isLocale, t } from "../../../i18n";
+import { loadSiteData, type SiteData } from "../../../lib/orgs";
+import { canonicalOrigin, collectionPageJsonLd } from "../../../lib/seo";
 
 const raw = Astro.params.locale;
 if (!isLocale(raw)) return new Response("Not found", { status: 404 });
 const locale = raw;
 Astro.cookies.set("tmm_locale", locale, { path: "/", maxAge: 31536000, sameSite: "lax" });
+
+// Guarded SSR read — island falls back to its own /api/orgs fetch if this fails.
+let data: SiteData | undefined;
+try {
+  data = await loadSiteData();
+} catch (err) {
+  console.error("browse: loadSiteData failed", err);
+}
+
+const origin = canonicalOrigin(Astro.url);
+const jsonLd = data
+  ? [
+      collectionPageJsonLd({
+        url: `${origin}/${locale}/orgs`,
+        name: t(locale, "browse.title"),
+        description: t(locale, "browse.subtitle"),
+        items: data.orgs.map((o) => ({ name: o.name, url: `${origin}/${locale}/orgs/${o.slug}` })),
+      }),
+    ]
+  : undefined;
 ---
 
-<Layout locale={locale} title={t(locale, "browse.title")} description={t(locale, "browse.subtitle")}>
+<Layout locale={locale} title={t(locale, "browse.title")} description={t(locale, "browse.subtitle")} jsonLd={jsonLd}>
   <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-10">
     <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">{t(locale, "browse.title")}</h1>
     <p class="text-white/60 mt-2 mb-8">{t(locale, "browse.subtitle")}</p>
-    <BrowseApp client:load locale={locale} />
+    <BrowseApp client:load locale={locale} initialData={data} />
   </div>
 </Layout>

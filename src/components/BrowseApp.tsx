@@ -7,6 +7,8 @@ import type { Org, Category, SiteData } from "../lib/orgs";
 
 interface Props {
   locale: Locale;
+  /** Server-loaded data — makes the initial org list part of the SSR HTML. */
+  initialData?: SiteData;
 }
 
 interface Filters {
@@ -54,14 +56,15 @@ const tierColor: Record<string, string> = {
   fair: "var(--color-mdi-fair)",
 };
 
-export default function BrowseApp({ locale }: Props) {
-  const [data, setData] = useState<SiteData | null>(null);
+export default function BrowseApp({ locale, initialData }: Props) {
+  const [data, setData] = useState<SiteData | null>(initialData ?? null);
   const [error, setError] = useState(false);
   const [filters, setFilters] = useState<Filters>(DEFAULTS);
   const [compare, setCompare] = useState<string[]>([]);
 
   useEffect(() => {
     setFilters(readFilters());
+    if (initialData) return;
     fetch("/api/orgs")
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(setData)

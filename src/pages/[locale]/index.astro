@@ -5,6 +5,7 @@ import GlobeOrFallback from "../../components/globe/GlobeOrFallback.tsx";
 import { isLocale, t } from "../../i18n";
 import { countryName } from "../../data/countries";
 import { loadSiteData, type SiteData } from "../../lib/orgs";
+import { canonicalOrigin, websiteJsonLd, organizationJsonLd } from "../../lib/seo";
 
 const raw = Astro.params.locale;
 if (!isLocale(raw)) return new Response("Not found", { status: 404 });
@@ -31,9 +32,11 @@ const markers = data.orgs.map((o) => ({
 const byCountry = new Map<string, number>();
 for (const o of data.orgs) byCountry.set(o.country, (byCountry.get(o.country) ?? 0) + 1);
 const countryList = [...byCountry.entries()].sort((a, b) => b[1] - a[1]);
+
+const origin = canonicalOrigin(Astro.url);
 ---
 
-<Layout locale={locale}>
+<Layout locale={locale} jsonLd={[websiteJsonLd(origin), organizationJsonLd(origin)]}>
   <!-- Hero + globe -->
   <section class="relative overflow-hidden">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-14 pb-8 grid lg:grid-cols-2 gap-10 items-center">

@@ -10,7 +10,9 @@ const isBuild = process.env.NODE_ENV == "production";
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [wix(), wixPages(), react()],
+  // robots: false — we serve our own /robots.txt (src/pages/robots.txt.ts)
+  // instead of the integration's proxy of the Wix-platform file.
+  integrations: [wix({ robots: false }), wixPages(), react()],
   security: { checkOrigin: false },
   vite: { plugins: [tailwindcss()] },
   ...(isBuild && { adapter: cloudProviderFetchAdapter({}) }),
